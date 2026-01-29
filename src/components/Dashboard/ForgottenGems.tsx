@@ -1,5 +1,6 @@
 'use client';
 
+import { motion } from 'framer-motion';
 import { Bookmark } from '@/types';
 import BookmarkCard from './BookmarkCard';
 
@@ -7,12 +8,7 @@ interface Props {
   bookmarks: Bookmark[];
 }
 
-/**
- * Displays 3 random unread bookmarks to encourage discovery.
- * Studio Tip: Re-surfacing old content increases app value.
- */
 export default function ForgottenGems({ bookmarks }: Props) {
-  // Filter for unread items and pick 3 random ones
   const forgottenItems = bookmarks
     .filter((bm) => !bm.is_read)
     .sort(() => 0.5 - Math.random())
@@ -21,22 +17,26 @@ export default function ForgottenGems({ bookmarks }: Props) {
   if (forgottenItems.length === 0) return null;
 
   return (
-    <section className="mb-12 p-6 bg-amber-50 rounded-2xl border border-amber-100">
-      <div className="flex items-center gap-2 mb-6">
+    <motion.section
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.2 }}
+      className="mb-12 p-6 bg-[var(--card)] rounded-2xl border border-[var(--border)]"
+    >
+      <div className="flex items-center gap-3 mb-6">
         <span className="text-2xl">💡</span>
         <div>
-          <h2 className="text-xl font-bold text-amber-900">Zihin Rafından Tozlu Raflar</h2>
-          <p className="text-amber-700 text-sm">
-            Bunları kaydetmiştin ama henüz bakmadın abi, bir göz atmak ister misin?
+          <h2 className="text-lg font-semibold text-[var(--foreground)]">Forgotten Gems</h2>
+          <p className="text-[var(--muted)] text-sm">
+            You saved these but never looked back.
           </p>
         </div>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {forgottenItems.map((bm) => (
-          <BookmarkCard key={bm.id} bookmark={bm} />
+        {forgottenItems.map((bm, index) => (
+          <BookmarkCard key={bm.id} bookmark={bm} index={index} />
         ))}
       </div>
-    </section>
+    </motion.section>
   );
 }
-

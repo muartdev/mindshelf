@@ -1,3 +1,6 @@
+'use client';
+
+import { motion } from 'framer-motion';
 import { Platform } from '@/types';
 
 interface Props {
@@ -7,9 +10,6 @@ interface Props {
   setActivePlatform: (platform: Platform | 'all') => void;
 }
 
-/**
- * FilterBar provides search input and platform-based toggle buttons.
- */
 export default function FilterBar({
   searchQuery,
   setSearchQuery,
@@ -24,29 +24,37 @@ export default function FilterBar({
       <div className="relative w-full md:w-1/3">
         <input
           type="text"
-          placeholder="Search in your shelf..."
+          placeholder="Search..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="w-full p-2 pl-10 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none text-black"
+          className="w-full p-3 pl-10 bg-[var(--card)] border border-[var(--border)] rounded-lg text-[var(--foreground)] placeholder:text-[var(--muted)]"
         />
-        <span className="absolute left-3 top-2.5 text-gray-400">🔍</span>
+        <span className="absolute left-3 top-3.5 text-[var(--muted)]">🔍</span>
       </div>
 
       {/* Platform Tabs */}
-      <div className="flex gap-2 bg-gray-100 p-1 rounded-lg overflow-x-auto w-full md:w-auto">
+      <div className="flex gap-1 bg-[var(--card)] p-1 rounded-lg border border-[var(--border)]">
         {platforms.map((p) => (
           <button
             key={p}
             onClick={() => setActivePlatform(p)}
-            className={`px-4 py-1.5 rounded-md text-sm font-medium transition ${
-              activePlatform === p ? 'bg-white text-blue-600 shadow-sm' : 'text-gray-500 hover:text-gray-700'
-            }`}
+            className={`relative px-4 py-2 rounded-md text-sm font-medium transition ${activePlatform === p
+                ? 'text-[var(--foreground)]'
+                : 'text-[var(--muted)] hover:text-[var(--foreground)]'
+              }`}
           >
-            {p.charAt(0).toUpperCase() + p.slice(1)}
+            {activePlatform === p && (
+              <motion.div
+                layoutId="activeTab"
+                className="absolute inset-0 bg-[var(--background)] rounded-md border border-[var(--border)]"
+                style={{ zIndex: -1 }}
+                transition={{ type: 'spring', stiffness: 500, damping: 30 }}
+              />
+            )}
+            {p === 'all' ? 'All' : p.charAt(0).toUpperCase() + p.slice(1)}
           </button>
         ))}
       </div>
     </div>
   );
 }
-
