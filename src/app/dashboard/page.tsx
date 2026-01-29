@@ -5,8 +5,8 @@ import { motion } from 'framer-motion';
 import { supabase } from '@/lib/supabaseClient';
 import type { Bookmark, Platform } from '@/types';
 import BookmarkCard from '@/components/Dashboard/BookmarkCard';
-import FilterBar from '@/components/Dashboard/FilterBar';
-import ForgottenGems from '@/components/Dashboard/ForgottenGems';
+import Sidebar from '@/components/Dashboard/Sidebar';
+import { Plus, Search, SlidersHorizontal, ArrowDownAZ } from 'lucide-react';
 
 export default function DashboardPage() {
   const [bookmarks, setBookmarks] = useState<Bookmark[]>([]);
@@ -30,168 +30,99 @@ export default function DashboardPage() {
 
   useEffect(() => {
     fetchBookmarks();
-
     const channel = supabase
       .channel('schema-db-changes')
-      .on(
-        'postgres_changes',
-        { event: '*', schema: 'public', table: 'bookmarks' },
-        () => {
-          fetchBookmarks();
-        },
-      )
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'bookmarks' }, () => {
+        fetchBookmarks();
+      })
       .subscribe();
-
-    return () => {
-      supabase.removeChannel(channel);
-    };
+    return () => { supabase.removeChannel(channel); };
   }, []);
 
   const handleAddBookmark = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newUrl.trim()) return;
-
     setAdding(true);
     try {
-      const {
-        data: { session },
-      } = await supabase.auth.getSession();
-      if (!session) {
-        alert('Please login first');
-        return;
-      }
-
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) { alert('Please login first'); return; }
       const urlLower = newUrl.toLowerCase();
       let platform: Platform = 'web';
       if (urlLower.includes('twitter.com') || urlLower.includes('x.com')) platform = 'twitter';
       else if (urlLower.includes('youtube.com') || urlLower.includes('youtu.be')) platform = 'youtube';
       else if (urlLower.includes('instagram.com')) platform = 'instagram';
-
-      const { data, error } = await supabase
-        .from('bookmarks')
-        .insert([
-          {
-            user_id: session.user.id,
-            url: newUrl.trim(),
-            source_platform: platform,
-          },
-        ])
-        .select('id')
-        .single();
-
+      const { data, error } = await supabase.from('bookmarks').insert([{ user_id: session.user.id, url: newUrl.trim(), source_platform: platform }]).select('id').single();
       if (error) throw error;
-
-      await fetch('/api/process', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ url: newUrl.trim(), bookmarkId: data.id }),
-      });
-
-      setNewUrl('');
-      fetchBookmarks();
-    } catch (err: any) {
-      console.error('Error adding bookmark:', err);
-      alert('Failed to add bookmark. Please try again.');
-    } finally {
-      setAdding(false);
-    }
+      await fetch('/api/process', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: newUrl.trim(), bookmarkId: data.id }) });
+      setNewUrl(''); fetchBookmarks();
+    } catch (err: any) { console.error('Error adding bookmark:', err); } finally { setAdding(false); }
   };
 
   const filteredBookmarks = useMemo(() => {
     return bookmarks.filter((bm) => {
       const q = searchQuery.toLowerCase();
-      const matchesSearch =
-        (bm.title && bm.title.toLowerCase().includes(q)) ||
-        (bm.ai_summary && bm.ai_summary.toLowerCase().includes(q)) ||
-        (bm.ai_tags && bm.ai_tags.some((tag) => tag.toLowerCase().includes(q)));
-
+      const matchesSearch = (bm.title && bm.title.toLowerCase().includes(q)) || (bm.ai_summary && bm.ai_summary.toLowerCase().includes(q));
       const matchesPlatform = activePlatform === 'all' || bm.source_platform === activePlatform;
-
       return matchesSearch && matchesPlatform;
     });
   }, [bookmarks, searchQuery, activePlatform]);
 
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-[var(--background)] flex items-center justify-center">
-        <motion.div
-          animate={{ opacity: [0.5, 1, 0.5] }}
-          transition={{ repeat: Infinity, duration: 1.5 }}
-          className="text-[var(--muted)]"
-        >
-          Loading...
-        </motion.div>
-      </div>
-    );
-  }
+  if (loading) return <div className="min-h-screen bg-[var(--background)] flex items-center justify-center text-[var(--muted)]">Loading...</div>;
 
   return (
-    <div className="min-h-screen bg-[var(--background)] p-6">
-      <div className="max-w-6xl mx-auto">
-        <motion.header
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-10"
-        >
-          <h1 className="text-3xl font-bold text-[var(--foreground)]">MindShelf</h1>
-          <p className="text-[var(--muted)]">Your digital brain, organized by AI.</p>
-        </motion.header>
+    <div className="flex bg-[var(--background)] min-h-[calc(100vh-60px)]">
+      {/* Sidebar */}
+      <Sidebar activePlatform={activePlatform} setActivePlatform={setActivePlatform} />
 
-        {/* Add Bookmark Form */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="mb-8 bg-[var(--card)] rounded-xl p-6 border border-[var(--border)]"
-        >
-          <form onSubmit={handleAddBookmark} className="flex gap-3">
-            <input
-              type="url"
-              placeholder="Paste URL here..."
-              value={newUrl}
-              onChange={(e) => setNewUrl(e.target.value)}
-              className="flex-1 px-4 py-3 bg-[var(--background)] border border-[var(--border)] rounded-lg text-[var(--foreground)] placeholder:text-[var(--muted)]"
-              required
-            />
-            <motion.button
-              type="submit"
-              disabled={adding}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="px-6 py-3 bg-[var(--foreground)] text-[var(--background)] rounded-lg font-medium disabled:opacity-50"
-            >
-              {adding ? 'Adding...' : 'Add'}
-            </motion.button>
-          </form>
-        </motion.div>
+      {/* Main Content */}
+      <main className="flex-1 p-6 md:p-8 overflow-y-auto">
 
-        <ForgottenGems bookmarks={bookmarks} />
+        {/* Top Bar: Search & Page Title */}
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+          <div>
+            <h1 className="text-2xl font-bold text-[var(--foreground)] capitalize">
+              {activePlatform === 'all' ? 'All Bookmarks' : activePlatform}
+            </h1>
+            <p className="text-sm text-[var(--muted)]">{filteredBookmarks.length} items</p>
+          </div>
 
-        <FilterBar
-          searchQuery={searchQuery}
-          setSearchQuery={setSearchQuery}
-          activePlatform={activePlatform}
-          setActivePlatform={setActivePlatform}
-        />
-
-        <main>
-          {filteredBookmarks.length === 0 ? (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="text-center py-20 bg-[var(--card)] rounded-2xl border border-dashed border-[var(--border)]"
-            >
-              <p className="text-[var(--muted)]">No bookmarks yet.</p>
-            </motion.div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredBookmarks.map((bm, index) => (
-                <BookmarkCard key={bm.id} bookmark={bm} index={index} />
-              ))}
+          <div className="flex items-center gap-3 w-full md:w-auto">
+            <div className="relative flex-1 md:w-72">
+              <Search size={16} className="absolute left-3 top-3 text-[var(--muted)]" />
+              <input
+                type="text"
+                placeholder="Search bookmarks..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-9 pr-4 py-2.5 bg-[var(--card)] border border-[var(--border)] rounded-lg text-sm focus:ring-1 focus:ring-[var(--foreground)]"
+              />
             </div>
-          )}
-        </main>
-      </div>
+            <button className="p-2.5 bg-[var(--card)] border border-[var(--border)] rounded-lg text-[var(--muted)] hover:text-[var(--foreground)]">
+              <SlidersHorizontal size={18} />
+            </button>
+            <button className="p-2.5 bg-[var(--card)] border border-[var(--border)] rounded-lg text-[var(--muted)] hover:text-[var(--foreground)]">
+              <ArrowDownAZ size={18} />
+            </button>
+          </div>
+        </div>
+
+        {/* Dense Grid */}
+        {filteredBookmarks.length === 0 ? (
+          <div className="flex flex-col items-center justify-center h-64 text-center border-2 border-dashed border-[var(--border)] rounded-xl bg-[var(--card)]">
+            <p className="text-[var(--muted)] mb-2">No bookmarks found in this collection.</p>
+            <form onSubmit={handleAddBookmark} className="flex gap-2">
+              <input type="url" placeholder="Paste URL..." value={newUrl} onChange={(e) => setNewUrl(e.target.value)} className="px-3 py-1.5 border border-[var(--border)] rounded-md text-sm" required />
+              <button type="submit" className="px-3 py-1.5 bg-[var(--foreground)] text-[var(--background)] rounded-md text-sm">Add</button>
+            </form>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            {filteredBookmarks.map((bm, index) => (
+              <BookmarkCard key={bm.id} bookmark={bm} index={index} />
+            ))}
+          </div>
+        )}
+      </main>
     </div>
   );
 }

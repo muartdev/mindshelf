@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
+import { BookOpen } from 'lucide-react';
 
 const container = {
   hidden: { opacity: 0 },
@@ -20,51 +21,45 @@ const item = {
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[var(--background)] flex items-center justify-center px-4">
+    <div className="min-h-[80vh] bg-[var(--background)] flex items-center justify-center px-4">
       <motion.div
-        className="max-w-2xl mx-auto text-center space-y-8"
+        className="max-w-3xl mx-auto text-center space-y-8"
         variants={container}
         initial="hidden"
         animate="show"
       >
-        <motion.h1
-          className="text-5xl md:text-6xl font-bold tracking-tight text-[var(--foreground)]"
-          variants={item}
-        >
-          MindShelf
-        </motion.h1>
-
-        <motion.p
-          className="text-lg text-[var(--muted)] max-w-md mx-auto"
-          variants={item}
-        >
-          Transform your messy bookmarks into an AI-organized digital brain.
-        </motion.p>
-
-        <motion.div
-          className="flex flex-col sm:flex-row gap-4 justify-center"
-          variants={item}
-        >
-          <Link
-            href="/login"
-            className="px-8 py-3 rounded-full bg-[var(--foreground)] text-[var(--background)] font-medium hover:opacity-80"
-          >
-            Login
-          </Link>
-          <Link
-            href="/dashboard"
-            className="px-8 py-3 rounded-full border border-[var(--border)] text-[var(--foreground)] font-medium hover:bg-[var(--card)]"
-          >
-            My Shelf
-          </Link>
+        {/* Logo Icon */}
+        <motion.div variants={item} className="flex justify-center">
+          <div className="w-20 h-20 bg-[var(--foreground)] rounded-full flex items-center justify-center shadow-lg">
+            <BookOpen className="w-10 h-10 text-[var(--background)]" />
+          </div>
         </motion.div>
 
-        <motion.p
-          className="text-sm text-[var(--muted)]"
+        {/* Title */}
+        <motion.h1
+          className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[var(--foreground)]"
           variants={item}
         >
-          On mobile, use &quot;Share → MindShelf&quot; to add links.
+          Organize Your Bookmarks
+        </motion.h1>
+
+        {/* Subtitle */}
+        <motion.p
+          className="text-lg text-[var(--muted)] max-w-lg mx-auto"
+          variants={item}
+        >
+          Transform your messy bookmarks into an AI-organized digital brain. Save links, let MindShelf do the rest.
         </motion.p>
+
+        {/* CTA Button */}
+        <motion.div variants={item}>
+          <Link
+            href="/dashboard"
+            className="inline-flex items-center gap-2 px-8 py-4 bg-[var(--foreground)] text-[var(--background)] rounded-full text-lg font-medium hover:opacity-80 transition"
+          >
+            Start Organizing Now
+          </Link>
+        </motion.div>
       </motion.div>
     </div>
   );

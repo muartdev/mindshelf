@@ -2,7 +2,6 @@
 
 import { motion } from 'framer-motion';
 import { Bookmark } from '@/types';
-import { ExternalLink, Clock } from 'lucide-react';
 import { supabase } from '@/lib/supabaseClient';
 import { MouseEvent } from 'react';
 
@@ -12,66 +11,63 @@ interface Props {
 }
 
 export default function BookmarkCard({ bookmark, index }: Props) {
-  const markAsReadAndOpen = async (e: MouseEvent<HTMLAnchorElement>) => {
+  const markAsReadAndOpen = async (e: MouseEvent<HTMLDivElement>) => {
     e.preventDefault();
-
     try {
-      await supabase
-        .from('bookmarks')
-        .update({ is_read: true })
-        .eq('id', bookmark.id);
-    } catch (error) {
-      console.error('Error marking bookmark as read', error);
-    }
-
+      await supabase.from('bookmarks').update({ is_read: true }).eq('id', bookmark.id);
+    } catch (error) { console.error('Error marking bookmark as read', error); }
     window.open(bookmark.url, '_blank', 'noopener,noreferrer');
+  };
+
+  const getFavicon = (url: string) => {
+    try {
+      return `https://www.google.com/s2/favicons?domain=${new URL(url).hostname}&sz=32`;
+    } catch {
+      return '';
+    }
   };
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.05 }}
-      whileHover={{ scale: 1.02 }}
-      className="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 cursor-pointer"
+      initial={{ opacity: 0, scale: 0.95 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ delay: index * 0.03 }}
+      whileHover={{ y: -2, boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }}
+      onClick={markAsReadAndOpen}
+      className="group bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 cursor-pointer hover:border-[var(--muted)] transition-all h-full flex flex-col relative"
     >
-      <div className="flex justify-between items-start mb-3">
-        <span className="text-xs font-medium uppercase tracking-wider text-[var(--muted)] bg-[var(--background)] px-2 py-1 rounded">
-          {bookmark.source_platform || 'Web'}
-        </span>
-        <a
-          href={bookmark.url}
-          target="_blank"
-          rel="noreferrer"
-          onClick={markAsReadAndOpen}
-          className="text-[var(--muted)] hover:text-[var(--foreground)]"
-        >
-          <ExternalLink size={18} />
-        </a>
+      {/* Top Row: Favicon & Date */}
+      <div className="flex justify-between items-center mb-3">
+        {/* Replaced generic icon with actual Favicon */}
+        <div className="flex items-center gap-2">
+          <img
+            src={getFavicon(bookmark.url)}
+            alt="icon"
+            className="w-4 h-4 rounded-sm"
+            onError={(e) => (e.currentTarget.style.display = 'none')}
+          />
+          <span className="text-[10px] uppercase font-bold text-[var(--muted)] tracking-wider">
+            {bookmark.source_platform || 'Web'}
+          </span>
+        </div>
       </div>
 
-      <h3 className="text-lg font-semibold text-[var(--foreground)] mb-2 line-clamp-2">
-        {bookmark.title || 'Processing...'}
+      {/* Main Content */}
+      <h3 className="text-sm font-semibold text-[var(--foreground)] leading-tight mb-1.5 line-clamp-2 group-hover:text-blue-600 transition-colors">
+        {bookmark.title || 'Untitled Bookmark'}
       </h3>
 
-      <p className="text-[var(--muted)] text-sm mb-4 line-clamp-3">
-        {bookmark.ai_summary || 'AI is summarizing this content...'}
+      <p className="text-xs text-[var(--muted)] line-clamp-2 mb-3 leading-relaxed">
+        {bookmark.ai_summary || new URL(bookmark.url).hostname}
       </p>
 
-      <div className="flex flex-wrap gap-2 mb-4">
-        {bookmark.ai_tags?.slice(0, 3).map((tag) => (
-          <span
-            key={tag}
-            className="text-xs bg-[var(--background)] text-[var(--muted)] px-2 py-1 rounded-full border border-[var(--border)]"
-          >
-            {tag}
+      {/* Tags (Bottom) */}
+      <div className="mt-auto flex flex-wrap gap-1.5">
+        {bookmark.ai_tags?.slice(0, 2).map((tag) => (
+          <span key={tag} className="text-[10px] px-1.5 py-0.5 bg-[var(--card)] border border-[var(--border)] rounded text-[var(--muted)]">
+            #{tag}
           </span>
         ))}
-      </div>
-
-      <div className="flex items-center text-[var(--muted)] text-xs">
-        <Clock size={14} className="mr-1" />
-        {new Date(bookmark.created_at).toLocaleDateString('en-US')}
       </div>
     </motion.div>
   );
