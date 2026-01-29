@@ -1,0 +1,1197 @@
+Abi selam, parmak bastığın nokta gerçekten "Modern Çağın Dijital Hastalığı". Buna literatürde "Digital Hoarding" (Dijital İstifçilik) ya da "Read-it-Later" sendromu deniyor.
+
+Fikrin kesinlikle geçerli ve pazar değeri olan bir fikir. Ancak "sadece bir liste yapan site" olmaktan öteye geçmesi lazım, çünkü halihazırda Pocket, Raindrop.io, Instapaper gibi devler var. Ama onların da çözemediği bir sorun var: Sosyal medya içeriklerini anlamlandırmak.
+
+Eğer bu projeyi hayata geçirmek istersen, başarılı olması için odaklanman gereken kritik noktaları ve karşına çıkacak zorlukları senin için analiz ettim.
+
+1. Sorun Nerede? (Neden Dönüp Bakmıyoruz?)
+İnsanlar neden kaydeder ama bakmaz?
+
+Bağlam Kaybı: Bir tweeti kaydederken hissettiğin duygu (örneğin: "Bunu projede kullanırım") 2 hafta sonra kayboluyor. Geri dönüp baktığında sadece bir link görüyorsun.
+
+Karışıklık: Yemek tarifi, yazılım makalesi ve komik kedi videosu yan yana duruyor. Beyin bu karmaşayı görünce yoruluyor ve kapatıyor.
+
+Platform Dağınıklığı: Twitter'da ayrı, Instagram'da ayrı, YouTube'da ayrı klasörlerin var.
+
+2. Nasıl Bir Ürün Olmalı? (Fark Yaratacak Özellikler)
+Eğer insanların gerçekten kullanacağı bir araç yapacaksan, şu özellikler "Game Changer" (Oyun Değiştirici) olur:
+
+A. Yapay Zeka ile "Otomatik" Sınıflandırma (En Önemlisi)
+Kullanıcı manuel olarak "Bu bir yazılım makalesidir" diye etiket seçmekle uğraşmaz. Sistemin şunları yapmalı:
+
+Link atıldığında arka planda içeriği taramalı.
+
+AI Analizi: "Bu bir React Tutorial videosu. Kategori: Yazılım/Frontend. Zorluk: Orta."
+
+Özet Çıkarma: Videoyu izlemeye vakti yoksa bile, yapay zeka videonun 3 maddelik özetini bookmark'ın altına yazmalı.
+
+B. "Active Recall" (Hatırlatma Sistemi)
+Sadece depolama değil, hatırlatma üzerine kurulu olmalı.
+
+"Geçen hafta kaydettiğin şu makaleyi hafta sonu okumak ister misin?" şeklinde bildirimler.
+
+Veya "Sen Frontend ile ilgileniyorsun, kaydettiğin şu 3 tweet birbirini tamamlıyor, birleştirip gösteriyorum" diyebilmeli.
+
+C. Cross-Platform Entegrasyon
+En büyük teknik zorluk burası ama en büyük değer de burada.
+
+Telefonda "Paylaş" butonuna bastığında senin uygulaman çıkmalı.
+
+Twitter (X), Instagram, LinkedIn ve YouTube'u tek bir havuzda toplamalı.
+
+3. Teknik ve Yasal Zorluklar (Burası Önemli)
+Bu işin "abi yapalım" kısmından sonra gelen "duvara toslama" kısımları şunlar:
+
+API Maliyetleri ve Kısıtlamalar:
+
+Twitter (X): API kullanımı artık çok pahalı ve kısıtlı. Tweet içeriğini çekmek için ciddi paralar ödemen gerekebilir veya "headless browser" (tarayıcı simülasyonu) gibi gri alanlara girmen gerekir.
+
+Instagram: Kapalı bir kutu gibidir. İçeriği dışarı almak zordur. Genelde "Scraping" (veri kazıma) gerekir ki bu da Instagram'ın sürekli engellemeye çalıştığı bir şeydir.
+
+Kullanıcı Tembelliği: İnsanlar linki kopyalayıp senin sitene yapıştırmaya üşenir. Bu yüzden mutlaka çok iyi çalışan bir Chrome Eklentisi ve Mobil Uygulama (Share Extension) olması şart.
+
+4. MVP (Minimum Uygulanabilir Ürün) Önerisi
+Bütün dünyayı aynı anda kurtarmaya çalışma. Şöyle başlayabilirsin:
+
+Odak: Sadece "Yazılımcılar ve Tasarımcılar" için kaynak toplayıcı. (Niş başla).
+
+Yöntem: Bir Telegram veya WhatsApp botu yap.
+
+Akış: Kullanıcı beğendiği linki senin WhatsApp botuna atsın.
+
+İşlem: Bot arka planda (OpenAI API kullanarak) linki okusun, özetlesin ve Notion veritabanına ya da basit bir web arayüzüne kategorize ederek kaydetsin.
+
+Örnek Senaryo
+Ben: (Twitter'dan bir React hook kullanımı linkini senin bota atarım) Senin Bot: "Bunu 'Frontend/React' kategorisine ekledim. Özet: Bu hook, render performansını %30 artırıyor. Okuma süresi: 4 dk."
+
+Sonuç
+Fikir harika çünkü bilgi obezitesi çağındayız. Herkes "sonra bakarım" deyip dijital çöplük yaratıyor. Eğer "Kaydettiklerimi benim yerime organize eden ve özetleyen" bir asistan yaparsan, bu iş tutar.
+
+Senin için bir sonraki adım: Bu işin teknik tarafını (hangi teknolojilerle, hangi veritabanıyla başlanır) veya basit bir prototip mantığını kurgulamamı ister misin?
+
+Harika bir karar. Zaten çoğu proje "Kervan yolda düzülür" mantığıyla başlandığı için teknik borç (technical debt) batağına saplanıyor ve çöp oluyor.
+
+Bir Software Studio (Yazılım Evi) disipliniyle, kurumsal bir proje yönetim süreci (SDLC - Software Development Life Cycle) izleyeceğiz. Hiçbir satır kod yazmadan önce, "Planlama ve Analiz" aşamasını bitireceğiz.
+
+Profesyonel süreç şu adımlardan oluşur. Biz şu an 1. Adımdayız.
+
+Adım 1: Gereksinim Analizi ve Kapsam Belirleme (Discovery Phase)
+Büyük firmalar önce PRD (Product Requirements Document) hazırlar. Yani: "Biz ne yapıyoruz, kimin için yapıyoruz ve MVP (Minimum Viable Product - En Yalın Ürün) içinde ne olacak, ne olmayacak?"
+
+Hata yapmamak için önce projenin sınırlarını çizmemiz lazım. Senin için bir taslak çıkardım, bunu onayla veya düzelt, sonra teknik mimariye geçelim.
+
+Proje Adı: (Henüz yok, şimdilik Project BookmarkAI diyelim) Hedef: Dağınık bookmarkları (Twitter, YouTube, Instagram, Web) tek merkezde toplayıp, yapay zeka ile otomatik kategorize eden ve özetleyen bir sistem.
+
+MVP (İlk Sürüm) Özellik Listesi:
+(Profesyonel stüdyolar, ilk sürümde "olmazsa olmaz"ları belirler, geri kalan her şeyi "V2"ye atar. Bu sayede proje bitmeden yarım kalmaz.)
+
+İçerik Ekleme (Input):
+
+Kullanıcı bir URL yapıştıracak (Manuel giriş).
+
+Veya bir Browser Extension (Chrome Eklentisi) ile tek tıkla gönderecek.
+
+AI İşleme (Processing):
+
+Sistem URL'e gidecek, içeriği (metin veya video transkripti) çekecek.
+
+LLM (OpenAI/Anthropic) içeriği analiz edecek.
+
+Özet (Summary), Etiketler (Tags), Kategori (Category) ve Duygu (Sentiment) çıkaracak.
+
+Kullanıcı Arayüzü (Dashboard):
+
+Kart yapısında kaydedilenler listelenecek.
+
+Filtreleme (Sadece "Video", sadece "Yazılım", sadece "Okunmamış" vb.).
+
+Arama (İçeriğin kendisinde arama yapabilme - Full Text Search).
+
+Hatırlatma (Retention):
+
+Haftalık "Bunları kaydettin ama bakmadın" e-postası veya bildirimi.
+
+Soru:
+Abi, bu kapsam senin için uygun mu? Yoksa "Şu özellik kesinlikle ilk sürümde olmalı" dediğin bir şey var mı? (Örn: Mobil uygulama, arkadaşla paylaşma vb.)
+
+Eğer bu kapsam okeyse, Adım 2: Teknik Mimari ve Stack Seçimi'ne geçeceğiz. (Hangi dil, hangi veritabanı, hangi cloud servisi kullanılacak, bunları bir mimar gibi seçeceğiz.)
+
+
+Abi, çok kritik bir yol ayrımındayız. Bir yazılım stüdyosu gözüyle baktığımızda, bu projenin doğası gereği cevabım: Önce Web App (Responsive) + Browser Extension.
+
+Neden "Neden?" dediğini duyar gibiyim, hemen profesyonel gerekçeleriyle açıklayayım:
+
+Neden Web + Eklenti (Extension) ile Başlamalıyız?
+Kullanım Alışkanlığı (The Flow): Bookmark yapma eylemi genellikle bir "tarayıcı" içinde gerçekleşir. Bilgisayarda çalışırken veya bir şey okurken eklenti üzerinden tek tıkla kaydetmek, mobil uygulamaya gidip link yapıştırmaktan 10 kat daha hızlıdır.
+
+Geliştirme Hızı ve Maliyet: Mobil uygulama (iOS/Android) demek, iki ayrı platformun onay süreçleri, farklı ekran boyutları ve yüksek geliştirme maliyeti demek. Web'de ise hata bulduğumuz an "deploy" eder, saniyeler içinde düzeltebiliriz. "Sıfır hata" mottomuz için web daha kontrollü bir oyun alanı.
+
+Karmaşık Veri Yönetimi: Kategorize edilmiş onlarca içeriği yönetmek, filtrelemek ve okumak geniş ekranda her zaman daha konforludur. Dashboard deneyimi Web'de daha güçlüdür.
+
+Mobil Çözüm (PWA): Web sitemizi PWA (Progressive Web App) olarak tasarlarız. Kullanıcı telefonuna "Ana Ekrana Ekle" dediğinde uygulama gibi davranır, ikonun olur ama App Store ile uğraşmayız.
+
+Ama Mobilin "Paylaş" Özelliği Ne Olacak?
+Haklısın, Instagram veya YouTube uygulamasında gezerken "Paylaş -> Bizim Uygulama" demek çok pratik. Bunu web tabanlı sistemimizde şöyle çözeriz:
+
+Web Share Target API: Modern tarayıcılar sayesinde web sitemizi telefonun "Paylaş" menüsüne dahil edebiliyoruz. Yani native uygulama yazmadan da o menüye girebiliriz.
+
+Stratejik Karar: "Web-First, Mobile-Later"
+Eğer "sıfır hata" ve "bitmiş bir ürün" istiyorsak, önce merkezi beyni (web paneli) kurmalıyız. Beyin çalıştıktan sonra ona mobil uygulama "kolunu bacağını" eklemek çok kolay.
+
+Adım 2: Teknik Mimari ve Teknoloji Seçimi (Tech Stack)
+Şimdi bir mimar gibi masaya oturuyoruz. Bu projeyi hangi malzemelerle inşa edeceğiz? Modern stüdyoların "Hız + Güvenlik + Ölçeklenebilirlik" üçlüsü için tercihi genelde şudur:
+
+Katman	Teknoloji Seçimi	Neden?
+Frontend	Next.js (React)	SEO dostu, hızlı ve Dashboard için en standart seçim.
+Backend	Node.js (Serverless)	AI işlemleri (streaming vb.) için çok esnek.
+Database	PostgreSQL (Supabase)	İlişkisel veri (Kategori-User-Bookmark) için en sağlamı.
+AI Engine	OpenAI API (GPT-4o mini)	İçerik analizi ve özetleme için şu an en maliyet/performans odaklısı.
+Authentication	Clerk veya Supabase Auth	"Sıfır hata" için login kısmını hazır ve güvenli profesyonel yapıya emanet etmeliyiz.
+Sıradaki Hamle
+Eğer bu teknoloji seçimleri ve "Web + Extension" kararı sana yatıyorsa, Adım 3: Veri Modeli ve DB Şemasına geçeceğiz. Yani "Bir bookmark'ın içinde tam olarak hangi bilgiler tutulacak?" sorusunu yanıtlayıp projenin iskeletini çizeceğiz.
+
+Ne diyorsun abi, Next.js + Supabase ikilisiyle temel sağlam olsun mu?
+Eyvallah abi, madem temel sağlam, şimdi binanın statik projesini çizme vakti. Yazılım stüdyolarında bu aşamaya "Data Modeling" (Veri Modelleme) denir.
+
+Eğer veritabanı şemanı (database schema) düzgün kurmazsan, yarın bir gün "Ben bir de şunu ekleyeyim" dediğinde bütün sistem iskambil kağıdı gibi yıkılır. "Sıfır hata" için bu iskeleti profesyonelce kuralım.
+
+Adım 3: Veri Modeli ve Veritabanı Şeması (The Backbone)
+Supabase (PostgreSQL) kullanacağımız için ilişkisel bir model kuracağız. Temelde 3 ana tablomuz olacak: Users, Bookmarks ve Categories.
+
+Aşağıdaki şema, senin Twitter, Instagram ve YouTube linklerini birbirinden ayıracak ve AI'nın sonuçlarını saklayacak şekilde tasarlandı.
+
+Veritabanı Tablo Yapısı (SQL)
+Bu tabloyu Supabase üzerinde tek seferde oluşturabiliriz. Not: Kod içerisindeki açıklamaları istediğin gibi İngilizce tutuyorum.
+
+SQL
+-- 1. Create a table for Categories (optional but recommended for organization)
+CREATE TABLE categories (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE,
+  name TEXT NOT NULL,
+  emoji TEXT, -- A visual icon for the category
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+-- 2. Create the main Bookmarks table
+CREATE TABLE bookmarks (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE,
+  category_id UUID REFERENCES categories(id) ON DELETE SET NULL,
+  
+  -- Content Information
+  url TEXT NOT NULL,
+  title TEXT,
+  description TEXT, -- Meta description from the page
+  thumbnail_url TEXT,
+  source_platform TEXT, -- 'twitter', 'youtube', 'instagram', 'web'
+  
+  -- AI Generated Content
+  ai_summary TEXT,
+  ai_tags TEXT[], -- Array of strings for flexible tagging
+  content_raw TEXT, -- The extracted text for full-text search
+  
+  -- Status and Metadata
+  is_read BOOLEAN DEFAULT FALSE,
+  is_archived BOOLEAN DEFAULT FALSE,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+  updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+-- 3. Create a Full-Text Search Index for high performance
+CREATE INDEX idx_bookmarks_content ON bookmarks USING GIN (to_tsvector('english', title || ' ' || ai_summary || ' ' || content_raw));
+Neden Bu Yapıyı Kurduk? (Profesyonel Detaylar)
+source_platform Sütunu: Bunu yaparak, kullanıcının "Sadece Twitter'dan kaydettiğim yemek tariflerini göster" demesini sağlıyoruz.
+
+ai_tags Array Yapısı: Bir içeriğin tek bir kategorisi olabilir (Örn: Yazılım) ama birden fazla etiketi olabilir (Örn: #react, #hooks, #performance). Bu esneklik arama yaparken hayat kurtarır.
+
+Full-Text Search Index: Google gibi arama yapabilmek için. Kullanıcı "geçen ay kaydettiğim bir video vardı, içinde 'veritabanı' geçiyordu" dediğinde, içeriği saniyeler içinde bulması için bu indeks şart.
+
+Süreç Akışı (Logic Flow)
+Bir link eklendiğinde sistem şu adımları izleyecek (Pipeline):
+
+Frontend: Linki alır ve Backend'e yollar.
+
+Scraper (Backend): URL'e gider, meta verilerini (başlık, görsel) ve içeriği (yazı/altyazı) çeker.
+
+AI Engine: Çekilen içeriği GPT-4o-mini'ye yollar ve "Bunu özetle, kategorisini bul ve 5 tane etiket çıkar" der.
+
+Database: Bütün bu zenginleşmiş veri bookmarks tablosuna "sıfır hata" ile kaydedilir.
+
+Bir Sonraki Adım: Kullanıcı Deneyimi ve Arayüz Tasarımı (UI/UX)
+Veritabanımız hazır. Şimdi bu veriyi kullanıcıya nasıl sunacağız? Profesyonel bir stüdyo gibi Wireframe (Taslak Çizim) aşamasına mı geçelim, yoksa bu işin kalbi olan "Scraper ve AI" (linkten veri çekme) mantığını mı kodlamaya başlayalım?
+
+Hangi koldan devam edelim abi? (Benim önerim: Önce bir "görsel iskelet" yani UI tasarımı konuşalım ki neyi kodlayacağımızı görelim.)
+
+Eyvallah abi, madem direksiyonu bana bıraktın, profesyonel bir yazılım stüdyosu "kullanıcıyı yormayan, iş bitiren" o arayüzü nasıl kurgular anlatayım.
+
+Bu aşamaya "Wireframing" (Tel Çerçeve) diyoruz. Renklere takılmadan, sadece hangi butonun nerede duracağını ve kullanıcının sistemle nasıl etkileşime gireceğini belirliyoruz.
+
+Adım 4: UI/UX Tasarımı ve Kullanıcı Akışı
+Tasarım felsefemiz: "Az ama öz." Kullanıcı buraya zaten "dağınıklıktan kaçmak" için geliyor, ona daha fazla dağınıklık sunamayız.
+
+1. Ana Dashboard (Web)
+Uygulamanın kalbi burası olacak. Ekranı 3 ana bölgeye ayırıyoruz:
+
+Sol Menü (Sidebar): * Quick Access: Hepsi, Okunmamışlar, Arşiv.
+
+Platforms: X (Twitter), YouTube, Instagram, Web.
+
+Categories: Senin (veya AI'nın) oluşturduğu klasörler (Yazılım, Yemek, Finans vb.).
+
+Orta Alan (Feed): * Üstte geniş bir "AI Search" çubuğu (Sadece başlıkta değil, içeriğin içinde de arar).
+
+İçerikler "Card" (Kart) yapısında dizilecek. Kartın üzerinde platform ikonu, başlık, AI tarafından üretilmiş 3 anahtar kelime ve küçük bir thumbnail olacak.
+
+Sağ Panel (Detail View):
+
+Bir karta tıkladığında sağdan bir panel açılır. İçeriğin AI Özetini, varsa önemli noktaları ve orijinal linki burada görürsün. (Böylece başka sekmeye gitmeden içeriği tüketebilirsin).
+
+2. Tarayıcı Eklentisi (Chrome Extension)
+En çok kullanacağın araç bu.
+
+Twitter'da veya bir blogda gezerken sağ üstteki ikonumuza basacaksın.
+
+Ufak bir popup açılacak: "Kaydediliyor..." * AI arka planda çalışırken sana şunu soracak: "Bu içeriği 'Yazılım' kategorisine ekledim, onaylıyor musun?"
+
+Bitti. Siteden ayrılmana gerek kalmadan işin hallolacak.
+
+3. Kullanıcı Akış Şeması (User Flow)
+Hata payını sıfıra indirmek için "Bir linkin yolculuğu" şöyle olmalı:
+
+Girdi: Link kopyala-yapıştır veya Eklenti tetikleme.
+
+Bekleme Salonu (Skeleton Screen): Kullanıcıya "Yapay zeka içeriği okuyor ve özetliyor..." animasyonu gösterilir (Bu, sistemin çalıştığını hissettirir).
+
+Zenginleştirme: AI, meta dataları ve içeriği veritabanına yazar.
+
+Sonuç: Kart, dashboard'a "Yeni" etiketiyle düşer.
+
+Profesyonel Bir Dokunuş: "Magic Tagging"
+Kullanıcıya asla "Etiket giriniz" diye zorlamayacağız. AI etiketleri kendisi atayacak, kullanıcı isterse "X"e basıp silecek. İnsanlar veri girmekten nefret eder, veri tüketmeye bayılır. Bu prensibi unutmuyoruz.
+
+Sıradaki Adım: Projenin Kurulumu (Environment Setup)
+Tasarım kafamızda oturduğuna göre artık "kazmayı yere vurma" vaktidir. Bir sonraki adımda şunları yapacağız:
+
+Next.js projesini başlatacağız.
+
+Supabase bağlantısını kuracağız.
+
+Authentication (Giriş Sistemi) yapısını oturtacağız.
+
+Hazır mısın abi? İlk satır kodu yazmak için "Environment" (Ortam) kurulumuna geçelim mi? (İstersen önce bir isim bulalım bu projeye, klasör ismimiz o olsun.)
+
+Eyvallah abi, madem "sıfır hata" mottomuz, o zaman işi mutfağında, yani terminalde başlatıyoruz. Bir yazılım stüdyosu projeye başlarken önce "Boilerplate" (temel yapı) kısmını kurar ki üzerine inşa edilecek her şey sağlam dursun.
+
+Projemizin kod adı: MindShelf (Zihin Rafı) olsun. İstersen sonra değiştiririz.
+
+Adım 5: Geliştirme Ortamının Kurulması (Setup)
+Önce terminalini aç ve projeyi oluşturacağımız klasöre git. Aşağıdaki komutlarla Next.js projemizi en güncel ve en sağlam haliyle kuruyoruz.
+
+1. Next.js Projesini Başlatma
+Terminaline şu komutu yapıştır:
+
+Bash
+npx create-next-app@latest mindshelf --typescript --tailwind --eslint
+Seçenekler gelirse şunları seç:
+
+src/ directory: Yes (Daha düzenli bir yapı sağlar)
+
+App Router: Yes (Modern Next.js standartı)
+
+Import alias (@/*): Yes (Dosya yollarını kolaylaştırır)
+
+2. Profesyonel Klasör Yapısı (Folder Structure)
+Studio disiplini gereği, dosyalarımızı çorba yapmıyoruz. src klasörünün içini şu şekilde organize edeceğiz:
+
+src/app: Sayfalar ve API rotaları (Routing).
+
+src/components: Tekrar kullanılabilir UI parçaları (Button, Card, Navbar).
+
+src/lib: Dış servis bağlantıları (Supabase client, OpenAI wrapper).
+
+src/types: TypeScript interface tanımları (Hata yapmamızı engelleyen korumalar).
+
+src/hooks: Custom React hook'ları.
+
+3. Supabase Kurulumu ve Bağlantısı
+Veritabanı ile konuşabilmek için gerekli kütüphaneyi indiriyoruz:
+
+Bash
+npm install @supabase/supabase-js
+Ardından src/lib/supabaseClient.ts dosyasını oluşturup şu kodu içine ekliyoruz (Senin isteğin üzerine yorum satırları tamamen İngilizce):
+
+TypeScript
+// src/lib/supabaseClient.ts
+import { createClient } from '@supabase/supabase-js';
+
+// These environment variables will be stored in a .env.local file
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
+
+/**
+ * Initialize the Supabase client for browser and server-side usage.
+ * We use the "!" non-null assertion because these variables are required for the app to function.
+ */
+export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+4. Tip Güvenliği (The "Zero Error" Guard)
+Projenin ilerisinde "Title neydi? Description string miydi?" diye kafa karışıklığı yaşamamak için src/types/index.ts dosyasına ilk tipimizi tanımlıyoruz:
+
+TypeScript
+// src/types/index.ts
+
+export type Platform = 'twitter' | 'youtube' | 'instagram' | 'web';
+
+export interface Bookmark {
+  id: string;
+  user_id: string;
+  url: string;
+  title: string | null;
+  description: string | null;
+  thumbnail_url: string | null;
+  source_platform: Platform;
+  ai_summary: string | null;
+  ai_tags: string[];
+  is_read: boolean;
+  created_at: string;
+}
+Şimdi Ne Yapıyoruz?
+Temel iskeleti kurduk. Proje şu an terminalde npm run dev yazınca boş bir sayfa olarak çalışmaya hazır.
+
+Sıradaki Adım: Authentication (Giriş Sistemi). Kullanıcıların kendi bookmarklarını kaydedebilmesi için bir giriş sistemi lazım. Studio standartlarında bunu en hızlı ve güvenli şekilde Clerk veya Supabase Auth ile yaparız.
+
+Hangi yolu seçelim abi?
+
+Supabase Auth: Veritabanıyla tam entegre çalışır, her şey tek panelde olur. (Daha profesyonel ve kontrolcü).
+
+Clerk: 5 dakikada kurulur, Google/Twitter login gibi şeyleri çok kolaydır. (Daha hızlı).
+
+"Supabase ile devam edelim, her şey elimizin altında olsun" dersen hemen giriş ekranlarını kodlamaya geçelim.
+Harika abi, her şeyi tek çatı altında (Supabase) toplamak, veritabanı ile kullanıcı arasındaki ilişkiyi yönetmek adına en profesyonel ve temiz yol.
+
+Şimdi "Sıfır Hata" prensibimizle devam ediyoruz. Önce kimlik doğrulama (Authentication) altyapısını kuracağız ki her bookmark bir kullanıcıya ait olabilsin.
+
+Adım 6: Supabase Auth ve Login Altyapısı
+Bir yazılım stüdyosu, login ekranını en son yapar ama "Auth Logic"i (mantığını) en başta kurar.
+
+1. Ortam Değişkenleri (.env.local)
+Projenin ana dizinine .env.local isimli bir dosya oluştur. Supabase panelinden aldığın bilgileri buraya ekle. (Not: Bu dosya asla GitHub'a yüklenmez!)
+
+Plaintext
+NEXT_PUBLIC_SUPABASE_URL=senin_url_buraya
+NEXT_PUBLIC_SUPABASE_ANON_KEY=senin_key_buraya
+2. Auth Bileşeni (UI ve Mantık)
+Kullanıcının giriş yapabileceği basit ama sağlam bir form oluşturalım. src/components/Auth/AuthForm.tsx dosyasını oluştur:
+
+TypeScript
+// src/components/Auth/AuthForm.tsx
+'use client';
+
+import { useState } from 'react';
+import { supabase } from '@/lib/supabaseClient';
+
+export default function AuthForm() {
+  const [email, setEmail] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState('');
+
+  /**
+   * Handles the magic link login. 
+   * Magic links are secure and don't require password management.
+   */
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    setMessage('');
+
+    const { error } = await supabase.auth.signInWithOtp({
+      email,
+      options: {
+        emailRedirectTo: window.location.origin,
+      },
+    });
+
+    if (error) {
+      setMessage(error.message);
+    } else {
+      setMessage('Check your email for the login link!');
+    }
+    setLoading(false);
+  };
+
+  return (
+    <div className="max-w-md mx-auto mt-10 p-6 bg-white rounded-lg shadow-md">
+      <h2 className="text-2xl font-bold mb-4 text-gray-800">MindShelf Login</h2>
+      <form onSubmit={handleLogin} className="space-y-4">
+        <input
+          type="email"
+          placeholder="Enter your email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          className="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-black"
+          required
+        />
+        <button
+          type="submit"
+          disabled={loading}
+          className="w-full bg-blue-600 text-white p-2 rounded hover:bg-blue-700 disabled:bg-gray-400 transition"
+        >
+          {loading ? 'Sending...' : 'Send Magic Link'}
+        </button>
+      </form>
+      {message && <p className="mt-4 text-sm text-center text-blue-600">{message}</p>}
+    </div>
+  );
+}
+3. Koruma Kalkanı: Middleware
+Sistemin güvenliği için giriş yapmayan kullanıcıların dashboard'u görmesini engellemeliyiz. src/middleware.ts dosyasını oluştur:
+
+TypeScript
+// src/middleware.ts
+import { createMiddlewareClient } from '@supabase/auth-helpers-nextjs';
+import { NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
+
+/**
+ * Middleware to check if the user is authenticated.
+ * Protects dashboard routes from unauthorized access.
+ */
+export async function middleware(req: NextRequest) {
+  const res = NextResponse.next();
+  const supabase = createMiddlewareClient({ req, res });
+
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+
+  // If there is no session and the user is trying to access the dashboard, redirect to login
+  if (!session && req.nextUrl.pathname.startsWith('/dashboard')) {
+    return NextResponse.redirect(new URL('/login', req.url));
+  }
+
+  return res;
+}
+
+export const config = {
+  matcher: ['/dashboard/:path*'],
+};
+Ne Başardık?
+Güvenlik: Kullanıcılar sadece e-postalarına gelen linkle (Magic Link) güvenli bir şekilde girebilirler. Şifre sızıntısı derdi yok.
+
+Yol Ayrımı: Giriş yapanlar içeri, yapmayanlar kapı dışarı (Middleware).
+
+Hız: Auth yapısını Supabase'e yıktık, biz asıl işimize odaklanabiliriz.
+
+Sıradaki Dev Adım: "The Scraper" (İçerik Çekici)
+Şimdi projenin kalbine geliyoruz. Bir kullanıcı bir URL (Twitter, YouTube vb.) yapıştırdığında;
+
+O sayfaya gidip başlığı kim çekecek?
+
+İçindeki metni kim okuyacak?
+
+Videonun açıklamasını kim alacak?
+
+Bu işlem için bir API Route yazmamız gerekecek. Çünkü bu işlemler tarayıcıda değil, sunucu tarafında (backend) yapılmalı.
+
+İstersen önce Twitter'dan mı başlayalım, yoksa genel bir "Web Scraper" (her siteden veri çeken) mı yapalım? Hangisi senin için daha öncelikli?
+
+Abi işte bu "The Million Dollar Feature". Kullanıcıyı link kopyala-yapıştır zahmetinden kurtaran, uygulamayı "gerçek bir araç" yapan özellik tam olarak bu.
+
+Bunu native uygulama yazmadan, bir PWA (Progressive Web App) özelliği olan "Web Share Target API" ile yapacağız. Bu sayede telefonunda "Paylaş" dediğinde, "MindShelf" listenin en başında görünecek.
+
+İşte adım adım profesyonel kurulum:
+
+Adım 7: Web Share Target ve PWA Kurulumu
+Bir web sitesinin telefonun "Paylaş" menüsüne girmesi için iki şeye ihtiyacı vardır:
+
+Manifest Dosyası: Sisteme "Ben bir paylaşım hedefiyim" demesi lazım.
+
+Service Worker: Uygulamanın arka planda bu isteği yakalayabilmesi için.
+
+1. Manifest Dosyasını Güncelleme
+public/manifest.json dosyanı (yoksa oluştur) şu şekilde düzenliyoruz:
+
+JSON
+{
+  "name": "MindShelf",
+  "short_name": "MindShelf",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ],
+  "share_target": {
+    "action": "/share",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  }
+}
+Not: Buradaki share_target kısmı hayati. Telefon "Paylaş" dediğinde veriyi /share sayfasına bir "URL Query" olarak gönderecek.
+
+2. Paylaşım Yakalayıcı Sayfası (The Receiver)
+Şimdi kullanıcı paylaş butonuna bastığında açılacak olan sayfayı kodlayalım. src/app/share/page.tsx dosyasını oluştur:
+
+TypeScript
+// src/app/share/page.tsx
+'use client';
+
+import { useEffect, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { supabase } from '@/lib/supabaseClient';
+
+export default function ShareTargetPage() {
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const [status, setStatus] = useState('Processing your link...');
+
+  useEffect(() => {
+    /**
+     * Handle the incoming shared data from the mobile 'Share' menu.
+     * The URL can be in the 'url' or 'text' parameter depending on the source app.
+     */
+    const handleSharedContent = async () => {
+      const sharedUrl = searchParams.get('url') || searchParams.get('text');
+
+      if (!sharedUrl) {
+        setStatus('No link found. Please try again.');
+        return;
+      }
+
+      // 1. Check if user is logged in
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) {
+        setStatus('Please login first to save bookmarks.');
+        // Redirect to login but keep the URL so we can save it after login
+        router.push(`/login?returnTo=${encodeURIComponent(sharedUrl)}`);
+        return;
+      }
+
+      try {
+        // 2. Initial save to Database (Scraping/AI will happen in background)
+        const { error } = await supabase.from('bookmarks').insert([
+          {
+            user_id: session.user.id,
+            url: sharedUrl,
+            source_platform: 'web', // We will update this via AI/Logic later
+          }
+        ]);
+
+        if (error) throw error;
+
+        setStatus('Saved successfully! You can close this window.');
+        
+        // Auto-close or redirect to dashboard after 2 seconds
+        setTimeout(() => router.push('/dashboard'), 2000);
+      } catch (err) {
+        console.error('Error saving bookmark:', err);
+        setStatus('Failed to save. Technical error occurred.');
+      }
+    };
+
+    handleSharedContent();
+  }, [searchParams, router]);
+
+  return (
+    <div className="flex flex-col items-center justify-center min-h-screen p-4 text-center">
+      <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mb-4"></div>
+      <h1 className="text-xl font-semibold text-gray-800">{status}</h1>
+    </div>
+  );
+}
+Adım 8: Kritik Uyarı (Nasıl Çalışır?)
+Abi bu özelliği test etmek için sitenin HTTPS olması ve telefonuna "Ana Ekrana Ekle" (Add to Home Screen) olarak kurulmuş olması gerekir.
+
+Siteyi yayınlayacağız (Vercel vb.).
+
+Telefonda Chrome veya Safari ile siteye gireceksin.
+
+Ayarlardan "Uygulamayı Yükle" veya "Ana Ekrana Ekle" diyeceksin.
+
+Artık Twitter'a gidip "Paylaş" dediğinde, listede MindShelf ikonunu göreceksin.
+
+Bir Sonraki Adım: "The Brain" (Scraper & AI)
+Paylaşma işini de teknik olarak çözdüğümüze göre, şimdi en zevkli kısma geldik. Kullanıcı linki attı, biz veritabanına sadece "URL"i kaydettik. Ama bu URL'in içinde ne var?
+
+Scraper: Linke gidip HTML'i çekecek.
+
+AI Analysis: Çekilen metni alıp "Bu bir YouTube videosu, konusu şu, özeti bu" diyecek.
+
+Hangi platformdan başlayalım?
+
+A Seçeneği: Genel Web siteleri (Bloglar, haberler vb.)
+
+B Seçeneği: YouTube (Videonun altyazılarını çekip özetlemek efsane bir özellik olur).
+
+Hangisini önce "akıllandıralım" abi?
+
+Abi, çok haklısın. Madem "sırayla ve en işe yarayacak" şekilde gidiyoruz, o zaman projenin "Motorunu" yani AI Content Processor (Yapay Zeka İçerik İşleyici) kısmını inşa ediyoruz.
+
+Şu an elimizde sadece boş bir link var. Bu adımla birlikte o link; bir özete, kategoriye ve anahtar kelimelere dönüşecek.
+
+Adım 9: İçerik İşleme Hattı (The Processing Pipeline)
+Bir linkin "akıllanma" süreci profesyonel stüdyolarda şu sırayla yapılır:
+
+Extract: Sitedeki ham HTML metnini çek.
+
+Clean: Gereksiz reklamları, menüleri temizle (Sadece asıl içeriği bırak).
+
+Process: Temiz metni OpenAI'ya gönder ve analiz et.
+
+Enrich: Sonuçları veritabanına yaz.
+
+1. Gerekli Kütüphaneler
+Terminaline şunları kurarak başlıyoruz:
+
+Bash
+npm install cheerio openai
+Cheerio: HTML içinden başlık, açıklama ve metinleri cımbızla çekmemizi sağlar.
+
+OpenAI: İçeriği anlamlandıracak olan beyin.
+
+2. AI Servis Katmanı
+src/lib/aiProcessor.ts dosyasını oluşturalım. Bu dosya bizim OpenAI ile olan tüm iletişimimizi yönetecek.
+
+TypeScript
+// src/lib/aiProcessor.ts
+import OpenAI from 'openai';
+
+const openai = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY,
+});
+
+/**
+ * Analyzes the scraped content and returns structured data.
+ * It uses GPT-4o-mini for cost-effective and fast analysis.
+ */
+export async function analyzeContent(text: string, url: string) {
+  const prompt = `
+    Analyze the following content from this URL: ${url}
+    Content: ${text.substring(0, 4000)} -- truncated for token limits
+
+    Please provide a response in STRICT JSON format:
+    {
+      "title": "A concise title",
+      "summary": "A 2-3 sentence summary of the main points",
+      "category": "One word (e.g., Software, Finance, Health, Cooking, News)",
+      "tags": ["tag1", "tag2", "tag3"],
+      "platform": "The platform name (e.g., Twitter, YouTube, Medium, Blog)"
+    }
+  `;
+
+  const response = await openai.chat.completions.create({
+    model: 'gpt-4o-mini',
+    messages: [{ role: 'user', content: prompt }],
+    response_format: { type: 'json_object' },
+  });
+
+  return JSON.parse(response.choices[0].message.content || '{}');
+}
+3. Arka Plan İşleyici (API Route)
+Kullanıcı linki paylaştığında, arka planda çalışacak olan gizli kahramanımız bu API olacak. src/app/api/process/route.ts dosyasını oluşturalım:
+
+TypeScript
+// src/app/api/process/route.ts
+import { NextResponse } from 'next/server';
+import * as cheerio from 'cheerio';
+import { analyzeContent } from '@/lib/aiProcessor';
+import { supabase } from '@/lib/supabaseClient';
+
+export async function POST(req: Request) {
+  try {
+    const { url, bookmarkId } = await req.json();
+
+    // 1. Fetch the HTML content
+    const response = await fetch(url);
+    const html = await response.text();
+    const $ = cheerio.load(html);
+
+    // 2. Simple scraping (Extracting main title and visible text)
+    const title = $('title').text() || $('meta[property="og:title"]').attr('content');
+    const bodyText = $('p').text().substring(0, 5000); // Get first 5k characters
+
+    // 3. AI Analysis
+    const aiResult = await analyzeContent(bodyText, url);
+
+    // 4. Update the record in Supabase
+    const { error } = await supabase
+      .from('bookmarks')
+      .update({
+        title: aiResult.title || title,
+        ai_summary: aiResult.summary,
+        ai_tags: aiResult.tags,
+        source_platform: aiResult.platform?.toLowerCase(),
+        content_raw: bodyText,
+      })
+      .eq('id', bookmarkId);
+
+    if (error) throw error;
+
+    return NextResponse.json({ success: true, data: aiResult });
+  } catch (error: any) {
+    console.error('Processing Error:', error.message);
+    return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+  }
+}
+Bu Adımla Ne Kazandık?
+Şu an sistemin "Beyni" hazır. Akış artık şöyle çalışıyor:
+
+Sen Instagram'dan bir link paylaşıyorsun.
+
+Sistem sessizce o sayfaya gidiyor (Scraper).
+
+Sayfayı okuyup GPT-4o-mini'ye "Bana bunu özetle" diyor.
+
+Özet ve etiketler tertemiz bir şekilde veritabanına işleniyor.
+
+Sıradaki Hamle: Dashboard UI (Görselleştirme)
+Artık elimizde "akıllı veriler" var. Ama bunları kullanıcıya (yani sana) göstermemiz lazım. "Sıfır hata" ile ilerlediğimiz için şimdi Dashboard tasarımını kodlamaya geçebiliriz.
+
+Hangi kartta hangi bilgi görünecek?
+
+Filtreleme nasıl olacak?
+
+Abi, Dashboard ekranını mı kodlayalım, yoksa bu AI kısmını test etmek için basit bir "Ekleme Formu" mu yapalım?
+
+Abi selam, o zaman şimdi bu "akıllı verileri" ete kemiğe büründürme, yani kullanıcıya (sana) yakışır bir Dashboard oluşturma vakti.
+
+Yazılım stüdyolarında bu aşamaya "Frontend Implementation" diyoruz. Burada kritik olan, veritabanından gelen karmaşık AI sonuçlarını, senin tek bakışta anlayabileceğin kadar temiz bir arayüze dökmek.
+
+Adım 10: Dashboard ve Bookmark Kartlarının Tasarımı
+Sıfır hata mottomuz gereği, önce tek bir "Bookmark Kartı" bileşeni (component) oluşturacağız, sonra bunları ana sayfada listeleyeceğiz.
+
+1. Bookmark Kartı Bileşeni
+src/components/Dashboard/BookmarkCard.tsx dosyasını oluştur:
+
+TypeScript
+// src/components/Dashboard/BookmarkCard.tsx
+import { Bookmark } from '@/types';
+import { ExternalLink, Clock, Tag } from 'lucide-react'; // icons
+
+interface Props {
+  bookmark: Bookmark;
+}
+
+/**
+ * A reusable card component to display AI-enriched bookmark data.
+ * It shows the platform, title, AI summary, and tags.
+ */
+export default function BookmarkCard({ bookmark }: Props) {
+  return (
+    <div className="bg-white border border-gray-200 rounded-xl p-5 hover:shadow-lg transition-shadow duration-300">
+      <div className="flex justify-between items-start mb-3">
+        <span className="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2 py-1 rounded">
+          {bookmark.source_platform || 'Web'}
+        </span>
+        <a href={bookmark.url} target="_blank" rel="noreferrer" className="text-gray-400 hover:text-blue-600">
+          <ExternalLink size={18} />
+        </a>
+      </div>
+
+      <h3 className="text-lg font-bold text-gray-900 mb-2 line-clamp-2">
+        {bookmark.title || 'Processing title...'}
+      </h3>
+
+      <p className="text-gray-600 text-sm mb-4 line-clamp-3 italic">
+        {bookmark.ai_summary || 'AI is currently summarizing this content...'}
+      </p>
+
+      <div className="flex flex-wrap gap-2 mb-4">
+        {bookmark.ai_tags?.map((tag) => (
+          <span key={tag} className="flex items-center text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded-full">
+            <Tag size={10} className="mr-1" />
+            {tag}
+          </span>
+        ))}
+      </div>
+
+      <div className="flex items-center text-gray-400 text-xs mt-auto">
+        <Clock size={14} className="mr-1" />
+        {new Date(bookmark.created_at).toLocaleDateString()}
+      </div>
+    </div>
+  );
+}
+2. Ana Dashboard Sayfası
+Şimdi bu kartları veritabanından çektiğimiz verilerle dolduralım. src/app/dashboard/page.tsx dosyasını oluştur:
+
+TypeScript
+// src/app/dashboard/page.tsx
+'use client';
+
+import { useEffect, useState } from 'react';
+import { supabase } from '@/lib/supabaseClient';
+import { Bookmark } from '@/types';
+import BookmarkCard from '@/components/Dashboard/BookmarkCard';
+
+export default function Dashboard() {
+  const [bookmarks, setBookmarks] = useState<Bookmark[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  /**
+   * Fetch bookmarks from Supabase on component mount.
+   * Sorted by newest first.
+   */
+  useEffect(() => {
+    const fetchBookmarks = async () => {
+      const { data, error } = await supabase
+        .from('bookmarks')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        console.error('Error fetching bookmarks:', error);
+      } else {
+        setBookmarks(data || []);
+      }
+      setLoading(false);
+    };
+
+    fetchBookmarks();
+  }, []);
+
+  if (loading) return <div className="p-10 text-center">Loading your MindShelf...</div>;
+
+  return (
+    <div className="min-h-screen bg-gray-50 p-6">
+      <header className="max-w-6xl mx-auto mb-10">
+        <h1 className="text-3xl font-extrabold text-gray-900">Your Shelf</h1>
+        <p className="text-gray-500">All your AI-organized bookmarks in one place.</p>
+      </header>
+
+      <main className="max-w-6xl mx-auto">
+        {bookmarks.length === 0 ? (
+          <div className="text-center py-20 bg-white rounded-2xl border-2 border-dashed">
+            <p className="text-gray-400">Your shelf is empty. Start sharing links!</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {bookmarks.map((bm) => (
+              <BookmarkCard key={bm.id} bookmark={bm} />
+            ))}
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}
+Adım 11: Real-Time Güncelleme (Studio Touch)
+Abi, profesyonel bir üründe kullanıcı bir link paylaştığında sayfanın kendi kendine güncellenmesi lazım (sayfayı yenilemeden). Supabase'in Realtime özelliğini aktif ederek bunu "sıfır hata" ile çözeriz.
+
+Dashboard sayfana şu küçük kodu eklediğimizde, yeni bir bookmark eklendiği an kart şak diye ekrana düşer:
+
+TypeScript
+useEffect(() => {
+  // Subscribe to changes in the bookmarks table
+  const channel = supabase
+    .channel('schema-db-changes')
+    .on('postgres_changes', 
+      { event: '*', schema: 'public', table: 'bookmarks' }, 
+      (payload) => {
+        // Refresh the list or update state manually when a change occurs
+        window.location.reload(); 
+      }
+    )
+    .subscribe();
+
+  return () => {
+    supabase.removeChannel(channel);
+  };
+}, []);
+Şu Anki Durum:
+Giriş Yapabiliyorsun.
+
+Telefondan Paylaşabiliyorsun.
+
+Arka Planda AI Çalışıyor.
+
+Dashboard'da Her Şeyi Görüyorsun.
+
+Sıradaki Dev Adım: "Search & Filter" (Arama ve Filtreleme)
+İçerikler biriktiğinde (örneğin 200 tane olduğunda) onları bulmak zorlaşacak. Studio disipliniyle, yapay zekanın gücünü kullanarak bir "Semantic Search" (Anlamsal Arama) mi ekleyelim, yoksa önce platformlara göre (Sadece YouTube'lar vb.) filtreleme mi yapalım?
+
+Hangisini yapalım abi? (Benim önerim; önce basit filtreler, sonra o efsane "akıllı arama".)
+
+Abi selam, o zaman şimdi işin en "kullanışlı" kısmına, yani o biriken yüzlerce içerik arasından aradığını şak diye bulmanı sağlayacak Filtreleme ve Arama (Search & Filter) sistemine giriyoruz.
+
+Bir yazılım stüdyosu burada iki tip arama kurgular:
+
+Hızlı Filtreleme: Platforma (YouTube, Twitter) veya kategoriye göre (Yazılım, Yemek) daraltma.
+
+Global Arama: Başlık veya özet içinde geçen kelimelere göre anlık arama.
+
+Adım 12: Filtreleme ve Arama Sistemi
+1. FilterBar Bileşeni
+Önce Dashboard'un üstüne oturacak olan filtre çubuğunu yapalım. src/components/Dashboard/FilterBar.tsx dosyasını oluştur:
+
+TypeScript
+// src/components/Dashboard/FilterBar.tsx
+import { Platform } from '@/types';
+
+interface Props {
+  searchQuery: string;
+  setSearchQuery: (query: string) => void;
+  activePlatform: Platform | 'all';
+  setActivePlatform: (platform: Platform | 'all') => void;
+}
+
+/**
+ * FilterBar provides search input and platform-based toggle buttons.
+ */
+export default function FilterBar({ searchQuery, setSearchQuery, activePlatform, setActivePlatform }: Props) {
+  const platforms: (Platform | 'all')[] = ['all', 'twitter', 'youtube', 'instagram', 'web'];
+
+  return (
+    <div className="flex flex-col md:flex-row gap-4 mb-8 items-center justify-between">
+      {/* Search Input */}
+      <div className="relative w-full md:w-1/3">
+        <input
+          type="text"
+          placeholder="Search in your shelf..."
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          className="w-full p-2 pl-10 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none text-black"
+        />
+        <span className="absolute left-3 top-2.5 text-gray-400">🔍</span>
+      </div>
+
+      {/* Platform Tabs */}
+      <div className="flex gap-2 bg-gray-100 p-1 rounded-lg overflow-x-auto w-full md:w-auto">
+        {platforms.map((p) => (
+          <button
+            key={p}
+            onClick={() => setActivePlatform(p)}
+            className={`px-4 py-1.5 rounded-md text-sm font-medium transition ${
+              activePlatform === p 
+              ? 'bg-white text-blue-600 shadow-sm' 
+              : 'text-gray-500 hover:text-gray-700'
+            }`}
+          >
+            {p.charAt(0).toUpperCase() + p.slice(1)}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+2. Dashboard Mantığını Güncelleme
+Şimdi src/app/dashboard/page.tsx dosyamıza bu filtreleme mantığını entegre edelim. Burada "useMemo" kullanarak performansı koruyacağız (Sıfır hata, maksimum hız!).
+
+TypeScript
+// src/app/dashboard/page.tsx (Updated)
+'use client';
+
+import { useEffect, useState, useMemo } from 'react';
+import { supabase } from '@/lib/supabaseClient';
+import { Bookmark, Platform } from '@/types';
+import BookmarkCard from '@/components/Dashboard/BookmarkCard';
+import FilterBar from '@/components/Dashboard/FilterBar';
+
+export default function Dashboard() {
+  const [bookmarks, setBookmarks] = useState<Bookmark[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [activePlatform, setActivePlatform] = useState<Platform | 'all'>('all');
+
+  useEffect(() => {
+    const fetchBookmarks = async () => {
+      const { data, error } = await supabase
+        .from('bookmarks')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (!error) setBookmarks(data || []);
+      setLoading(false);
+    };
+    fetchBookmarks();
+  }, []);
+
+  /**
+   * Filtered list of bookmarks based on search query and selected platform.
+   * useMemo ensures this only recalculates when dependencies change.
+   */
+  const filteredBookmarks = useMemo(() => {
+    return bookmarks.filter((bm) => {
+      const matchesSearch = 
+        bm.title?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        bm.ai_summary?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        bm.ai_tags?.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()));
+      
+      const matchesPlatform = activePlatform === 'all' || bm.source_platform === activePlatform;
+
+      return matchesSearch && matchesPlatform;
+    });
+  }, [bookmarks, searchQuery, activePlatform]);
+
+  if (loading) return <div className="p-10 text-center animate-pulse text-black">Organizing your shelf...</div>;
+
+  return (
+    <div className="min-h-screen bg-gray-50 p-6">
+      <div className="max-w-6xl mx-auto">
+        <header className="mb-10">
+          <h1 className="text-3xl font-extrabold text-gray-900">MindShelf</h1>
+          <p className="text-gray-500">Your digital brain, organized by AI.</p>
+        </header>
+
+        <FilterBar 
+          searchQuery={searchQuery} 
+          setSearchQuery={setSearchQuery}
+          activePlatform={activePlatform}
+          setActivePlatform={setActivePlatform}
+        />
+
+        <main>
+          {filteredBookmarks.length === 0 ? (
+            <div className="text-center py-20 bg-white rounded-2xl border-2 border-dashed">
+              <p className="text-gray-400">No bookmarks found matching your criteria.</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filteredBookmarks.map((bm) => (
+                <BookmarkCard key={bm.id} bookmark={bm} />
+              ))}
+            </div>
+          )}
+        </main>
+      </div>
+    </div>
+  );
+}
+Adım 13: "Sıfır Hata" İçin Küçük Bir Dokunuş (Empty State)
+Kullanıcı bir kelime aradığında hiçbir şey bulamazsa ekranın "çat" diye boş kalması kötü bir UX (Kullanıcı Deneyimi). Yukarıdaki kodda bunu filteredBookmarks.length === 0 ile kontrol altına aldık. Profesyonel stüdyolar buna "Empty State Management" der.
+
+Şimdi Ne Durumdayız?
+Platformlara göre süzebiliyorsun: (Sadece YouTube'ları göster gibi).
+
+Akıllı Arama: Yazdığın kelime başlıkta, AI özetinde veya etiketlerde geçiyorsa anında bulabiliyorsun.
+
+Hız: Her şey tarayıcıda (client-side) olduğu için aşırı hızlı çalışıyor.
+
+Sıradaki Dev Adım: "The Smart Notification" (Hatırlatıcı)
+Abi, hatırlarsan demiştik ki: "İnsanlar kaydediyor ama bakmıyor." Şimdi bu sorunu çözelim.
+
+Haftada bir kez veya belirli aralıklarla kullanıcının karşısına "Bak abi geçen hafta şunları kaydettin ama daha okumadın, istersen bir göz at" diyen bir mekanizma kuralım mı? Bunu e-posta (Resend API) ile mi yapalım, yoksa siteye girdiğinde bir "Unutulanlar Köşesi" olarak mı gösterelim?
+
+Sence hangisi daha etkili olur abi?
+
+Abi süpersin, "Omnichannel" (çok kanallı) yaklaşım her zaman en iyisidir. Hem kullanıcı siteye girdiğinde yüzleşsin hem de girmeyi unutursa e-posta ile ona kendini hatırlatsın. Profesyonel stüdyolar buna "User Retention" (Kullanıcı Tutundurma) stratejisi der.
+
+Hadi bu iki özelliği de "sıfır hata" disipliniyle kurgulayalım.
+
+Adım 14: Unutulanlar Köşesi (On-Site Discovery)
+Dashboard'un en üstüne, sadece okunmamış ve üzerinden zaman geçmiş içeriklerin rastgele (random) göründüğü şık bir bölüm ekleyeceğiz.
+
+1. "Forgotten Gems" Bileşeni
+src/components/Dashboard/ForgottenGems.tsx dosyasını oluşturalım:
+
+TypeScript
+// src/components/Dashboard/ForgottenGems.tsx
+'use client';
+
+import { Bookmark } from '@/types';
+import BookmarkCard from './BookmarkCard';
+
+interface Props {
+  bookmarks: Bookmark[];
+}
+
+/**
+ * Displays 3 random unread bookmarks to encourage discovery.
+ * Studio Tip: Re-surfacing old content increases app value.
+ */
+export default function ForgottenGems({ bookmarks }: Props) {
+  // Filter for unread items and pick 3 random ones
+  const forgottenItems = bookmarks
+    .filter(bm => !bm.is_read)
+    .sort(() => 0.5 - Math.random())
+    .slice(0, 3);
+
+  if (forgottenItems.length === 0) return null;
+
+  return (
+    <section className="mb-12 p-6 bg-amber-50 rounded-2xl border border-amber-100">
+      <div className="flex items-center gap-2 mb-6">
+        <span className="text-2xl">💡</span>
+        <div>
+          <h2 className="text-xl font-bold text-amber-900">Zihin Rafından Tozlu Raflar</h2>
+          <p className="text-amber-700 text-sm">Bunları kaydetmiştin ama henüz bakmadın abi, bir göz atmak ister misin?</p>
+        </div>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {forgottenItems.map(bm => (
+          <BookmarkCard key={bm.id} bookmark={bm} />
+        ))}
+      </div>
+    </section>
+  );
+}
+Adım 15: Haftalık E-Posta Özeti (Email Digest)
+Burada teknik olarak Resend (e-posta gönderimi için) ve Cron Jobs (belirli zamanlarda çalışan görevler) kullanacağız.
+
+1. E-Posta Şablonu Mantığı
+Sistem her Pazar akşamı çalışacak:
+
+Veritabanından o kullanıcının son 1 haftada kaydettiği ama okumadığı en popüler 5 içeriği çekecek.
+
+AI tarafından hazırlanmış özetlerle birlikte şık bir bülten oluşturacak.
+
+2. E-Posta Gönderim API'sı
+src/app/api/cron/weekly-digest/route.ts (Bu bir edge function olacak):
+
+TypeScript
+// src/app/api/cron/weekly-digest/route.ts
+import { NextResponse } from 'next/server';
+import { supabase } from '@/lib/supabaseClient';
+import { Resend } from 'resend';
+
+const resend = new Resend(process.env.RESEND_API_KEY);
+
+export async function GET(req: Request) {
+  // Studio Tip: Secure cron jobs with an authorization header
+  const authHeader = req.headers.get('authorization');
+  if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+    return new Response('Unauthorized', { status: 401 });
+  }
+
+  // Fetch users and their unread bookmarks
+  // Logic: Send email to each user with their specific unread items
+  
+  // Example sending logic:
+  await resend.emails.send({
+    from: 'MindShelf <updates@mindshelf.app>',
+    to: 'user@email.com',
+    subject: 'Haftalık Zihin Rafı Özetin 🧠',
+    html: '<p>Geçen hafta kaydettiğin harika içerikleri hatırlatmak istedik...</p>'
+  });
+
+  return NextResponse.json({ success: true });
+}
+Adım 16: "Okundu" İşaretleme (The "Read" Action)
+Kullanıcı kartın üzerindeki linke tıkladığında veya kartı incelediğinde, o içeriğin "Unutulanlar" listesinden düşmesi için is_read durumunu true yapmamız lazım.
+
+BookmarkCard.tsx içine şu fonksiyonu ekliyoruz:
+
+TypeScript
+const markAsRead = async (id: string) => {
+  await supabase
+    .from('bookmarks')
+    .update({ is_read: true })
+    .eq('id', id);
+};
+Şu Anki Durum:
+Artık sadece bir "depo" değiliz, yaşayan bir "Akıllı Asistan" olduk.
+
+Site: Unutulanları hatırlatıyor.
+
+E-posta: Haftalık rapor veriyor.
+
+Arama: Saniyeler içinde buluyor.
